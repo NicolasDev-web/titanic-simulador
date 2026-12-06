@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+
+# Dados do Kaggle: não redistribuir (veja dados/README.md)
+dados/*.csv
