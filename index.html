@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador Titanic</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header class="cena">
+  <div class="estrelas"></div>
+  <div class="lua"></div>
+  <div class="titulo">
+    <p>White Star Line · 1912</p>
+    <h1>R.M.S. Titanic</h1>
+    <p>Simulador de sobrevivência</p>
+  </div>
+
+  <svg class="iceberg" viewBox="0 0 160 100" aria-hidden="true">
+    <polygon points="0,100 35,45 52,60 80,8 108,52 124,40 160,100" fill="#cfe6f2"/>
+    <polygon points="80,8 108,52 124,40 160,100 82,100 92,58" fill="#9fc4da"/>
+  </svg>
+
+  <div class="onda onda-fundo"></div>
+
+  <div class="navegacao" aria-hidden="true">
+    <svg class="navio" viewBox="0 0 400 170">
+      <g class="fumaca" fill="#9aa6b4">
+        <circle cx="132" cy="30" r="7"/><circle cx="182" cy="30" r="7"/><circle cx="232" cy="30" r="7"/>
+      </g>
+      <path d="M62 105 V22 M348 108 V30" stroke="#c9a96a" stroke-width="2"/>
+      <path d="M62 22 L132 55 M62 22 L14 108 M348 30 L284 55 M348 30 L390 108" stroke="#c9a96a" stroke-width=".7" fill="none"/>
+      <g>
+        <path d="M120 90 L126 40 H146 L140 90 Z M170 90 L176 40 H196 L190 90 Z M220 90 L226 40 H246 L240 90 Z M270 90 L276 40 H296 L290 90 Z" fill="#d89a45"/>
+        <path d="M126 40 H146 L144.6 52 H124.6 Z M176 40 H196 L194.6 52 H174.6 Z M226 40 H246 L244.6 52 H224.6 Z M276 40 H296 L294.6 52 H274.6 Z" fill="#14110f"/>
+      </g>
+      <rect x="95" y="82" width="230" height="26" fill="#efe8d8"/>
+      <path d="M105 94 H315" stroke="#ffd56b" stroke-width="5" stroke-dasharray="5 7"/>
+      <path d="M8 106 H394 L374 150 H38 Z" fill="#15171c"/>
+      <path d="M8 106 H394 L392 111 H11 Z" fill="#efe8d8"/>
+      <path d="M31 138 H379.5 L374 150 H38 Z" fill="#8c2b23"/>
+      <path d="M45 122 H368" stroke="#ffd56b" stroke-width="3" stroke-dasharray="3 8"/>
+    </svg>
+  </div>
+
+  <div class="onda onda-meio"></div>
+  <div class="onda onda-frente"></div>
+
+  <div id="efeitos" aria-hidden="true"></div>
+  <div id="clarao" aria-hidden="true"></div>
+  <div id="alerta" role="status"></div>
+  <div id="desfecho" role="status" hidden>
+    <h2 id="destino-titulo"></h2>
+    <p id="destino-texto"></p>
+    <p id="destino-chance"></p>
+    <div class="botoes">
+      <button type="button" id="de-novo">Navegar novamente</button>
+      <button type="button" id="fechar">Fechar</button>
+    </div>
+  </div>
+  <button type="button" id="som">🔊 Som ligado</button>
+</header>
+
+<main>
+  <div class="grade">
+    <form class="bilhete" id="form">
+      <h2>Bilhete de Embarque</h2>
+      <p class="rota">Southampton ⚓ New York</p>
+
+      <label>Classe
+        <select id="classe">
+          <option value="1">Primeira classe</option>
+          <option value="2">Segunda classe</option>
+          <option value="3" selected>Terceira classe</option>
+        </select>
+      </label>
+      <label>Passageiro
+        <select id="sexo">
+          <option value="0">Cavalheiro</option>
+          <option value="1">Dama</option>
+        </select>
+      </label>
+      <label>Idade: <span id="v_idade"></span> anos
+        <input type="range" id="idade" min="0" max="80" value="30">
+      </label>
+      <div class="dupla">
+        <label>Irmãos / cônjuge
+          <input type="number" id="qntd_irmaos" min="0" max="8" value="0">
+        </label>
+        <label>Pais / filhos
+          <input type="number" id="qtnd_pais" min="0" max="6" value="0">
+        </label>
+      </div>
+      <label>Valor da tarifa (£)
+        <input type="number" id="valor_tarifa" min="0" max="520" step="0.01">
+      </label>
+      <button type="button" id="zarpar">⚓ Zarpar rumo ao iceberg</button>
+    </form>
+
+    <section class="painel" aria-live="polite">
+      <h2>Telegrama do Convés</h2>
+      <p>Probabilidade de sobreviver</p>
+      <div class="medidor" id="medidor"><div id="prob">–</div></div>
+      <div class="barra"><div id="barra"></div></div>
+      <p id="veredito"></p>
+      <h3>Peso de cada variável</h3>
+      <div id="importancias"></div>
+    </section>
+  </div>
+  <footer id="info">Random Forest</footer>
+</main>
+
+<script src="js/modelo.js"></script>
+<script src="js/simulador.js"></script>
+<script src="js/colisao.js"></script>
+</body>
+</html>
